@@ -1,4 +1,53 @@
 {
   "name": "fm_planner",
-  "packageManager": "yarn@4.9.2"
+  "packageManager": "yarn@4.9.2",
+  "description": "Planificateur de compositions Football Manager en Electron",
+  "version": "0.0.1",
+  "author": "Jane Doe",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac --x64 --arm64",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "electron": "39.1.1",
+    "electron-builder": "^23.3.3",
+    "express": "^5.1.0"
+  },
+  "build": {
+    "appId": "com.fmplanner.app",
+    "productName": "FM Planner",
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "public/**/*",
+      "data.json",
+      "node_modules/express/**/*"
+    ],
+    "directories": {
+      "buildResources": "resources"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "server.js",
+      "public/**/*",
+      "data.json",
+      "node_modules/express/**/*"
+    ],
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "category": "public.app-category.sports-games",
+      "icon": "public/icon/FP.png"
+    },
+    "dmg": {
+      "background": false
+    }
+  }
 }

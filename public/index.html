@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FM Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="./icon/FP.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="theme-dark">
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Football Manager Companion</p>
+          <h1>FM Planner</h1>
+          <p class="subtitle">
+            Visualisez votre onze, gérez vos joueurs et organisez vos groupes clés.
+          </p>
+        </div>
+        <div class="header-actions">
+          <div class="file-actions">
+            <button id="exportBtn" class="ghost-btn" type="button">Exporter JSON</button>
+            <button id="importBtn" class="ghost-btn" type="button">Importer JSON</button>
+          </div>
+          <button id="groupManagerBtn" class="ghost-btn" type="button">Gérer les groupes</button>
+          <label class="theme-toggle" title="Basculer thème">
+            <input type="checkbox" id="themeToggle" />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+            <span class="theme-label">Mode clair</span>
+          </label>
+        </div>
+      </header>
+
+      <main class="app-grid">
+        <section class="lineup-panel card">
+          <div class="panel-title">
+            <div>
+              <h2>Lineup</h2>
+              <p>Glissez vos joueurs pour composer votre tactique.</p>
+            </div>
+            <button id="resetLineupBtn" class="ghost-btn ghost-danger" type="button">Réinitialiser</button>
+          </div>
+          <div id="lineupContainer" class="pitch"></div>
+        </section>
+
+        <section class="manager-panel">
+          <div class="card roster-card">
+            <div class="panel-title">
+              <div>
+                <h2>Effectif</h2>
+                <p id="rosterCount">0 joueur</p>
+              </div>
+              <div class="roster-actions">
+                <button id="openPlayerModalBtn" class="primary-btn" type="button">Ajouter un joueur</button>
+                <select id="salarySort">
+                  <option value="none">Tri salaire</option>
+                  <option value="asc">Salaire croissant</option>
+                  <option value="desc">Salaire décroissant</option>
+                </select>
+                <input id="playerSearch" type="search" placeholder="Filtrer un joueur..." />
+              </div>
+            </div>
+            <div id="playerList" class="player-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="groupModal" class="modal" role="dialog" aria-hidden="true">
+      <div class="modal-content card">
+        <div class="modal-header">
+          <div>
+            <h2>Groupes & hiérarchies</h2>
+            <p>Créez des rôles collectifs et fixez vos priorités.</p>
+          </div>
+          <button class="ghost-btn" data-close-modal type="button">Fermer</button>
+        </div>
+        <div class="group-manager">
+          <aside class="group-list-panel">
+            <form id="groupCreateForm" class="group-create-form">
+              <input
+                type="text"
+                name="groupName"
+                placeholder="Nom du groupe"
+                autocomplete="off"
+                required
+              />
+              <button class="primary-btn full-width" type="submit">Nouveau groupe</button>
+            </form>
+            <ul id="groupList" class="group-list"></ul>
+          </aside>
+          <section class="group-detail-panel">
+            <div id="groupDetailEmpty" class="empty-state">
+              Sélectionnez un groupe pour définir l'ordre des joueurs.
+            </div>
+            <div id="groupDetail" class="group-detail hidden">
+              <div class="panel-title">
+                <h3 id="groupDetailTitle">Groupe</h3>
+                <button id="deleteGroupBtn" class="ghost-btn ghost-danger">Supprimer</button>
+              </div>
+              <div class="group-players">
+                <h4>Hiérarchie</h4>
+                <ul id="groupPlayerList" class="group-player-list"></ul>
+              </div>
+              <form id="groupAddPlayerForm" class="group-add-player">
+                <select name="playerId" required>
+                  <option value="" disabled selected>Choisir un joueur</option>
+                </select>
+                <button type="submit" class="ghost-btn">Ajouter</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div id="playerModal" class="modal" role="dialog" aria-hidden="true">
+      <div class="modal-content card small-modal">
+        <div class="modal-header">
+          <div>
+            <h2>Nouveau joueur</h2>
+            <p>Ajoutez un membre de l’effectif à votre base.</p>
+          </div>
+          <button class="ghost-btn" data-close-player-modal type="button">Fermer</button>
+        </div>
+        <form id="playerForm" class="player-form">
+          <label>
+            Nom
+            <input type="text" name="name" placeholder="John Doe" required />
+          </label>
+          <label>
+            Poste favori
+            <select name="role">
+              <option value="ST">Buteur</option>
+              <option value="AM">Milieu offensif</option>
+              <option value="CM">Milieu central</option>
+              <option value="DM">Milieu défensif</option>
+              <option value="DF">Défenseur central</option>
+              <option value="GK">Gardien</option>
+            </select>
+          </label>
+          <label>
+            Salaire mensuel (€)
+            <input type="number" name="salary" min="0" step="100" placeholder="50000" />
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="ghost-btn" data-close-player-modal>Annuler</button>
+            <button type="submit" class="primary-btn">Ajouter</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

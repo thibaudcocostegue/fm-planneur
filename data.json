@@ -1,0 +1,48 @@
+{
+  "players": [],
+  "groups": [
+    {
+      "id": "b61e43ca-2f87-4398-8cff-c92b333da53b",
+      "name": "CF",
+      "playerOrder": []
+    }
+  ],
+  "lineup": {
+    "GK": [
+      null
+    ],
+    "DF": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "DM": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "CM": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "AM": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ST": [
+      null,
+      null,
+      null
+    ]
+  }
+}
